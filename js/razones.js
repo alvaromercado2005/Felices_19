@@ -1,15 +1,15 @@
 // ================== CONFIGURACIÓN ==================
 const listaRazones = [
-    "Por esa sonrisa que me alegra cada dia de mi vida ",
+    "Por esa sonrisa que me alegra cada día de mi vida",
     "Por cada abrazo que me das y hace que mi mundo se tranquilice",
-    "Por estar siempre junto a mi en los buenos y malos momentos",
+    "Por estar siempre junto a mí en los buenos y malos momentos",
     "Por esos dibujos que me haces y me hacen sentir tan especial",
-    "Por esas llamadas que hacen que me sienta mucho mas cercad de ti",
+    "Por esas llamadas que hacen que me sienta mucho más cerca de ti",
     "Por cada te amo que me escribes y se me acelera el corazón",
-    "Por esas tardes que parecen que pasan en segundos ",
+    "Por esas tardes que parece que pasan en segundos",
     "Por esas miles de risas que me sacas cada vez que estoy junto a ti",
     "Por ser una persona increíble de la que tengo que presumir de ser la mejor novia del mundo",
-    "Por siempre preocuparte por mi y hacerme sentir que soy importante para ti",
+    "Por siempre preocuparte por mí y hacerme sentir que soy importante para ti",
 ];
 
 const PAUSA_ENTRE_CARTAS = 800; // milisegundos entre una carta y la siguiente

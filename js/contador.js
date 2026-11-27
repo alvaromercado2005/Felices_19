@@ -6,24 +6,34 @@
 
 // ==========================================================
 // FRASES DEL DÍA
-// Cada día sale una distinta según los días que faltan:
-// FRASES[diasRestantes % FRASES.length]. Cambia sola a medianoche
-// y, si hay menos frases que días, vuelven a empezar en bucle.
-// Para añadir más, escribe otra línea entre comillas terminada en coma.
+// Una por día, EN ORDEN: la última de la lista sale el 10 de diciembre
+// (el día antes de desbloquearse) y cada una de arriba es un día antes.
+// Cambia sola a medianoche. El 11 sale FRASE_CUMPLE (más abajo).
+// Si añades una frase de más, la primera no llegará a salir.
+// Cambia solo el texto entre comillas; no borres las comas del final.
+// Si escribes un apóstrofo ('), ponlo así: \'
 // ⚠️ Son frases de EJEMPLO: cámbialas por las tuyas.
 // ==========================================================
 const FRASES = [
-    'Cada día contigo es mi parte favorita del día.',
-    'Si pudiera elegir otra vez, te elegiría a ti. Siempre.',
-    'Contigo hasta lo normal se vuelve especial.',
-    'Eres mi casualidad más bonita.',
-    'Mi sitio favorito del mundo es a tu lado.',
-    'Gracias por hacerme reír incluso en los días grises.',
-    'Me encanta la persona que soy cuando estoy contigo.',
-    'No hay cuenta atrás más bonita que la que acaba en ti.',
-    'Lo mejor que me ha pasado tiene tu nombre.',
-    'Te quiero más que ayer y menos que mañana.'
+    /* 27 nov */ 'Hoy empieza la cuenta atrás… y yo ya estoy deseando que llegue el día en que puedas abrir este regalo tan especial.',
+    /* 28 nov */ 'Las llamadas nocturnas son mi parte favorita del día.',
+    /* 29 nov */ 'Si pudiera elegir otra vez, te elegiría una y mil veces a ti mi amor.',
+    /* 30 nov */ 'Eres mi casualidad más bonita.',
+    /*  1 dic */ 'Empieza diciembre y lo único que quiero es que llegue el día de estar contigo.',
+    /*  2 dic */ 'Mi vida se ha vuelto increíble desde que estoy a tu lado.',
+    /*  3 dic */ 'Gracias por hacerme reír incluso en los peores días.',
+    /*  4 dic */ 'Una semana nada más... estoy más nervioso yo que tú',
+    /*  5 dic */ 'Eres lo más bonito que me ha pasado en mi vida',
+    /*  6 dic */ 'Lo mejor que me ha pasado tiene un nombre y es el tuyo',
+    /*  7 dic */ 'No hay cuenta atrás más bonita que la que acaba en verte.',
+    /*  8 dic */ 'Te quiero más que ayer y menos que mañana.',
+    /*  9 dic */ 'Ya casi, casi... quiero decirte que está hecho con todo mi amor y cariño, mi amor.',
+    /* 10 dic */ 'Mañana es el día. Duerme bien, mi amor, que te espera algo bonito 🤍'
 ];
+
+// Mensaje del 11 de diciembre (sale en el cuadro "Mensaje de hoy" al desbloquearse)
+const FRASE_CUMPLE = 'Felicidadess, ya es tu gran día. Espero que disfrutes muchísimo el regalo, te amoo 🤍🤍🤍';
+
 
 // ==========================================================
 // TEXTOS DE LA TRANSICIÓN (al pulsar "Abrir sorpresas" ya desbloqueado)
@@ -81,7 +91,7 @@ const numeros = {
     segundos: document.getElementById('segundos')
 };
 
-// "Se desbloquea el 12 de diciembre ✨" sacado de CONFIG
+// "Se desbloquea el 11 de diciembre ✨" sacado de CONFIG
 elemNota.textContent = 'Se desbloquea el ' + new Date(CONFIG.fechaObjetivo).toLocaleDateString('es-ES', {
     day: 'numeric', month: 'long', timeZone: 'Europe/Madrid'
 }) + ' ✨';
@@ -140,7 +150,8 @@ function actualizarContador() {
         return;
     }
 
-    elemFraseTexto.textContent = FRASES[dias % FRASES.length];
+    // dias = 0 el último día → última frase; si faltan más días que frases, sale la primera
+    elemFraseTexto.textContent = FRASES[Math.max(FRASES.length - 1 - dias, 0)];
 }
 
 // ==========================================================
@@ -152,7 +163,27 @@ const MENSAJES_BLOQUEO = [
     'Lo bueno se hace esperar ✨',
     'Ni lo intentes, que te conozco 😏',
     'Cada segundo falta menos 🤍',
-    'Todavía no… pero va a merecer la pena 🤍'
+    'Todavía no… pero va a merecer la pena 🤍',
+    'Eh, eh, eh… ¿a dónde vas tan rápido? 👀',
+    'Te he pillado 🫣 vuelve el 11',
+    'Este botón tiene candado por algo 🔒😜',
+    'Por mucho que lo pulses no va a abrirse antes 😂',
+    'Ya queda menos, aguanta un poquito más 🥹',
+    'Las sorpresas no se espían, mi amor 🙅‍♂️',
+    'Curiosa, ¿eh? 😏🤍',
+    'Shhh… está todo preparado, pero aún no 🤫',
+    'Yo también tengo ganas, pero hay que esperar 🥺',
+    'Te prometo que la espera merece la pena ✨',
+    'Insistir no sirve de nada… bueno, un poquito sí: te quiero 🤍',
+    'Mira el contador, que no miente ⏳',
+    '¿Otra vez tú? 😂 Qué impaciente eres',
+    'Acceso denegado… pero amor concedido 💙',
+    'Si lo abres antes, se estropea la magia 🪄',
+    'Ve a dormir, que así pasa más rápido 😴',
+    'Cada vez que lo pulsas, te quiero un poquito más 🤍🤍',
+    'Nop. Todavía no. Ni un poquito 🙈',
+    'Respira hondo… y vuelve otro día 🌸',
+    'El 11 de diciembre, ni un día antes 🎁'
 ];
 let ultimoMensaje = -1;
 let temporizadorMensaje = null;
@@ -268,9 +299,8 @@ function desbloquear() {
     elemMensajeBloqueo.classList.remove('visible');
     elemNota.classList.add('escondida');
 
-    // La frase del día se despide con un fundido y deja de ocupar sitio
-    elemFraseDia.classList.add('escondida');
-    setTimeout(() => { elemFraseDia.hidden = true; }, 600);
+    // El día del cumpleaños, el cuadro de la frase muestra la felicitación
+    elemFraseTexto.textContent = FRASE_CUMPLE;
 
     elemTitulo.textContent = '¡Llegó el día!';
     elemMensaje.textContent = 'Todo lo que viene ahora es para ti 🤍';

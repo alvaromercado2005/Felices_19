@@ -6,9 +6,9 @@
 //   audio    -> ruta al mp3, dentro de la carpeta regalos/canciones/
 const CANCIONES = [
     { titulo: "Beauty And A Beat", artistas: "Justin Bieber, Nicki Minaj", duracion: "3:41", audio: "canciones/cancion1.mp3" },
-    { titulo: "entre la luna y yo", artistas: "D.Valentino", duracion: "3:21", audio: "canciones/cancion2.mp3" },
-    { titulo: "titi", artistas: "Eflexx,D.Valentino,Enry-K", duracion: "2:59", audio: "canciones/cancion3.mp3" },
-    { titulo: "Secret", artistas: "LANE,Al Safir", duracion: "3:22", audio: "canciones/cancion4.mp3" }
+    { titulo: "Entre la luna y yo", artistas: "D.Valentino", duracion: "3:21", audio: "canciones/cancion2.mp3" },
+    { titulo: "Titi", artistas: "Eflexx,D.Valentino,Enry-K", duracion: "2:59", audio: "canciones/cancion3.mp3" },
+    { titulo: "Secret", artistas: "LANE,Al Safir", duracion: "3:23", audio: "canciones/cancion4.mp3" }
 ];
 
 // Enlace de la playlist completa (botón "Escuchar en Spotify")
@@ -17,10 +17,10 @@ const PLAYLIST_URL = "https://open.spotify.com/playlist/3w53CUDj4k6HF1XvnLeSqY?s
 // Tus canciones especiales. Cambia los textos y añade o quita las que quieras.
 // "especial: true" resalta la tuya (la de los dos).
 const canciones = [
-    { titulo: "Nuestra canción", artista: "Artista", historia: "La que sonaba cuando todo empezó, y todavía se me pone la piel de gallina.", especial: true },
-    { titulo: "Título de la canción", artista: "Artista", historia: "La de aquel viaje en coche cantando a gritos sin saber la letra." },
-    { titulo: "Título de la canción", artista: "Artista", historia: "La que pongo cuando te echo de menos." },
-    { titulo: "Título de la canción", artista: "Artista", historia: "La de nuestro primer baile, aunque fuera en la cocina." }
+    { titulo: "Beauty And A Beat", artista: "Justin Bieber, Nicki Minaj", historia: "La canción que siempre que la escucho me recuerda a ti y tengo que mandarte un vídeo cantándola.", especial: true },
+    { titulo: "Entre la luna y yo", artista: "D.Valentino", historia: "Esa canción que te aprendiste porque yo te la enseñé, y escuchabas esa playlist para saberte las canciones el día de mi cumpleaños.", especial: false },
+    { titulo: "Titi", artista: "Eflexx,D.Valentino,Enry-K", historia: "Esa canción que me sorprendió que te gustara, y cuando sonó en el concierto la cantamos juntos y fue tan especial." },
+    { titulo: "Secret", artista: "LANE,Al Safir", historia: "Esa canción de Al Safir que sé que te encanta tanto, que gracias a ti la descubrí y a día de hoy me gusta tanto." }
 ];
 // ===================================================
 
